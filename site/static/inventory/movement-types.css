@@ -1,0 +1,137 @@
+.movement-types {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.movement-types legend {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.movement-types > .help { margin: 4px 0 12px; }
+
+.movement-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.movement-type-card {
+  --type-accent: #24633d;
+  --type-soft: #eff8f1;
+  --type-selected: #dff0e4;
+  --type-border: #bbd7c2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 2px solid var(--type-border);
+  border-radius: 8px;
+  background: var(--type-soft);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.movement-type-card[data-kind=transfer] {
+  --type-accent: #225a9b;
+  --type-soft: #eff5fc;
+  --type-selected: #dceafa;
+  --type-border: #bfd0e8;
+}
+
+.movement-type-card[data-kind=dispatch] {
+  --type-accent: #8b4d12;
+  --type-soft: #fff7e9;
+  --type-selected: #fbeac9;
+  --type-border: #e6cfaa;
+}
+
+.movement-type-card[data-kind=consumption] {
+  --type-accent: #744587;
+  --type-soft: #f8f2fb;
+  --type-selected: #eddef5;
+  --type-border: #dbc8e3;
+}
+
+.movement-type-card:hover { border-color: var(--type-accent); }
+
+.movement-type-card:has(input:checked) {
+  border-color: var(--type-accent);
+  background: var(--type-selected);
+  box-shadow: inset 3px 0 0 var(--type-accent);
+}
+
+.movement-type-card:has(input:focus-visible) {
+  outline: 3px solid #cf9825;
+  outline-offset: 3px;
+}
+
+.movement-type-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 20px;
+}
+
+.movement-type-card input[type=radio] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--type-accent);
+}
+
+.movement-type-selected {
+  visibility: hidden;
+  color: white;
+  background: var(--type-accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.movement-type-card:has(input:checked) .movement-type-selected { visibility: visible; }
+
+.movement-type-route {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 0;
+  color: var(--type-accent);
+}
+
+.movement-type-route svg {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.movement-type-route .route-arrow { width: 18px; height: 18px; }
+.movement-type-name { font-weight: 650; font-size: 16px; color: var(--type-accent); }
+.movement-type-description { color: #526157; font-size: 14px; }
+
+@media (max-width: 560px) {
+  .movement-type-grid { gap: 10px; }
+  .movement-type-card { padding: 12px; }
+}
+
+@media (max-width: 360px) {
+  .movement-type-grid { grid-template-columns: 1fr; }
+}
+
+@media (forced-colors: active) {
+  .movement-type-card:has(input:checked) { border-color: Highlight; }
+}

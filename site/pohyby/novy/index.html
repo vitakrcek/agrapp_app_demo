@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGRA Řisuty · Sklady</title>
+  <link rel="stylesheet" href="../../static/inventory/app.css">
+  
+  
+  <link rel="stylesheet" href="../../static/inventory/movement-types.css">
+
+</head>
+<body><aside class="notice" style="margin:12px" data-demo-notice tabindex="-1" role="status">Sdílené demo · pouze ukázková data · bez ukládání změn. <a href="../../o-ukazce/index.html">Jak ukázka funguje</a></aside>
+<header class="topbar">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">A</span><span>AGRA <strong>Řisuty</strong><small>SKLIZEŇ A SKLADY</small></span></a>
+  
+  <nav aria-label="Hlavní navigace">
+    <a href="../../index.html">Přehled</a>
+    <a href="../../denik/index.html">Vážní deník</a>
+    <a href="../../pudni-bloky/index.html">Půdní bloky</a>
+    <a href="../../sklady/index.html">Sklady</a>
+    <a href="../../kontrakty/index.html">Kontrakty</a>
+  </nav>
+  <div class="account">
+    <a class="button" href="index.html">＋ Nový pohyb</a>
+    <a href="../../o-ukazce/index.html" class="muted">Správa</a>
+    <form action="../../o-ukazce/index.html" method="post"><button class="text-button" type="submit">ukazka · Odhlásit</button></form>
+  </div>
+</header>
+
+<main>
+  
+  
+<div class="page-title">
+  <div>
+    <p class="eyebrow">Vážní deník</p>
+    <h1>Nový pohyb</h1>
+    <p>Hmotnost zadávejte v tunách, například 24,6.</p>
+  </div>
+</div>
+
+<section class="panel form-panel">
+  <form method="post" class="movement-form" id="movement-form" data-repeat="">
+    
+    
+    <input type="hidden" name="draft_origin" id="id_draft_origin"><input type="hidden" name="replaces" id="id_replaces">
+    <div class="form-grid">
+      
+        
+          
+<fieldset class="form-field wide movement-types" data-field="kind" aria-describedby="movement-type-hint">
+  <legend>Typ pohybu *</legend>
+  <p class="help" id="movement-type-hint">Vyberte, co právě zapisujete.</p>
+  <div class="movement-type-grid">
+    
+      <label class="movement-type-card" data-kind="intake" for="id_kind_0">
+        <span class="movement-type-top">
+          <input type="radio" name="kind" value="intake" id="id_kind_0" required checked>
+          <span class="movement-type-selected" aria-hidden="true">Vybráno</span>
+        </span>
+        <span class="movement-type-route" aria-hidden="true">
+          <svg focusable="false"><use href="../../static/inventory/movement-icons.svg#tractor"></use></svg>
+          <svg class="route-arrow" focusable="false"><use href="../../static/inventory/movement-icons.svg#arrow"></use></svg>
+          <svg focusable="false"><use href="../../static/inventory/movement-icons.svg#warehouse"></use></svg>
+        </span>
+        <span class="movement-type-name">Návoz</span>
+        <span class="movement-type-description">
+          Z pole do skladu
+        </span>
+      </label>
+    
+      <label class="movement-type-card" data-kind="transfer" for="id_kind_1">
+        <span class="movement-type-top">
+          <input type="radio" name="kind" value="transfer" id="id_kind_1" required>
+          <span class="movement-type-selected" aria-hidden="true">Vybráno</span>
+        </span>
+        <span class="movement-type-route" aria-hidden="true">
+          <svg focusable="false"><use href="../../static/inventory/movement-icons.svg#warehouse"></use></svg>
+          <svg class="route-arrow" focusable="false"><use href="../../static/inventory/movement-icons.svg#arrow"></use></svg>
+          <svg focusable="false"><use href="../../static/inventory/movement-icons.svg#warehouse"></use></svg>
+        </span>
+        <span class="movement-type-name">Přesun</span>
+        <span class="movement-type-description">
+          Mezi hromadami
+        </span>
+      </label>
+    
+      <label class="movement-type-card" data-kind="dispatch" for="id_kind_2">
+        <span class="movement-type-top">
+          <input type="radio" name="kind" value="dispatch" id="id_kind_2" required>
+          <span class="movement-type-selected" aria-hidden="true">Vybráno</span>
+        </span>
+        <span class="movement-type-route" aria-hidden="true">
+          <svg focusable="false"><use href="../../static/inventory/movement-icons.svg#warehouse"></use></svg>
+          <svg class="route-arrow" focusable="false"><use href="../../static/inventory/movement-icons.svg#arrow"></use></svg>
+          <svg focusable="false"><use href="../../static/inventory/movement-icons.svg#truck"></use></svg>
+        </span>
+        <span class="movement-type-name">Expedice</span>
+        <span class="movement-type-description">
+          Ze skladu k odběrateli
+        </span>
+      </label>
+    
+      <label class="movement-type-card" data-kind="consumption" for="id_kind_3">
+        <span class="movement-type-top">
+          <input type="radio" name="kind" value="consumption" id="id_kind_3" required>
+          <span class="movement-type-selected" aria-hidden="true">Vybráno</span>
+        </span>
+        <span class="movement-type-route" aria-hidden="true">
+          <svg focusable="false"><use href="../../static/inventory/movement-icons.svg#warehouse"></use></svg>
+          <svg class="route-arrow" focusable="false"><use href="../../static/inventory/movement-icons.svg#arrow"></use></svg>
+          <svg focusable="false"><use href="../../static/inventory/movement-icons.svg#factory"></use></svg>
+        </span>
+        <span class="movement-type-name">Vlastní spotřeba</span>
+        <span class="movement-type-description">
+          Ze skladu do výroby
+        </span>
+      </label>
+    
+  </div>
+  
+</fieldset>
+
+        
+      
+        
+          <div class="form-field" data-field="happened_at">
+            <label for="id_happened_at">Datum a čas *</label>
+            <input type="datetime-local" name="happened_at" value="2026-11-28T04:05" required id="id_happened_at">
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="weight">
+            <label for="id_weight">Čistá hmotnost (t) *</label>
+            <input type="text" name="weight" inputmode="decimal" placeholder="např. 24,6" required id="id_weight">
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="sowing">
+            <label for="id_sowing">Osev</label>
+            <select name="sowing" id="id_sowing">
+  <option value="" selected>---------</option>
+
+  <option value="2">Ukázkové pole 2 · DEMO-002 · 2026 · Ječmen jarní (10.0000 ha)</option>
+
+  <option value="3">Ukázkové pole 3 · DEMO-003 · 2026 · Pšenice ozimá (15.0000 ha)</option>
+
+  <option value="4">Ukázkové pole 4 · DEMO-004 · 2026 · Řepka ozimá (20.0000 ha)</option>
+
+  <option value="1">U rybníka (ukázka) · DEMO-001 · 2026 · Pšenice ozimá (4.1000 ha)</option>
+
+</select>
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="source">
+            <label for="id_source">Zdrojová hromada</label>
+            <select name="source" id="id_source">
+  <option value="" selected>---------</option>
+
+  <option value="1">Hala 1 · Hromada A</option>
+
+  <option value="2">Hala 1 · Hromada B</option>
+
+  <option value="3">Hala 2 · Hromada A</option>
+
+  <option value="4">Hala 2 · Hromada B</option>
+
+  <option value="5">Hala 2 · Hromada C</option>
+
+  <option value="6">Hala 3 · Hromada A</option>
+
+  <option value="7">Hala 5 · Hromada A</option>
+
+  <option value="8">Hala 5 · Hromada B</option>
+
+  <option value="9">Hala 6 · Hromada A</option>
+
+</select>
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="target">
+            <label for="id_target">Cílová hromada</label>
+            <select name="target" id="id_target">
+  <option value="" selected>---------</option>
+
+  <option value="1">Hala 1 · Hromada A</option>
+
+  <option value="2">Hala 1 · Hromada B</option>
+
+  <option value="3">Hala 2 · Hromada A</option>
+
+  <option value="4">Hala 2 · Hromada B</option>
+
+  <option value="5">Hala 2 · Hromada C</option>
+
+  <option value="6">Hala 3 · Hromada A</option>
+
+  <option value="7">Hala 5 · Hromada A</option>
+
+  <option value="8">Hala 5 · Hromada B</option>
+
+  <option value="9">Hala 6 · Hromada A</option>
+
+</select>
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="commodity">
+            <label for="id_commodity">Komodita</label>
+            <select name="commodity" id="id_commodity">
+  <option value="" selected>---------</option>
+
+  <option value="2">Ječmen jarní</option>
+
+  <option value="1">Pšenice ozimá</option>
+
+  <option value="3">Řepka ozimá</option>
+
+</select>
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="contract">
+            <label for="id_contract">Kontrakt</label>
+            <select name="contract" id="id_contract">
+  <option value="" selected>---------</option>
+
+  <option value="1">DEMO-100 · Mlýn – ukázkový odběratel · Pšenice ozimá</option>
+
+  <option value="2">DEMO-BEZ-EXPEDICE · Mlýn – ukázkový odběratel · Ječmen jarní</option>
+
+</select>
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="customer">
+            <label for="id_customer">Odběratel</label>
+            <select name="customer" id="id_customer">
+  <option value="" selected>---------</option>
+
+  <option value="1">AGRA Řisuty</option>
+
+  <option value="2">Mlýn – ukázkový odběratel</option>
+
+</select>
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="recipient">
+            <label for="id_recipient">Interní příjemce</label>
+            <select name="recipient" id="id_recipient">
+  <option value="" selected>---------</option>
+
+  <option value="1">Výrobna krmných směsí</option>
+
+</select>
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="moisture">
+            <label for="id_moisture">Vlhkost (%)</label>
+            <input type="text" name="moisture" inputmode="decimal" id="id_moisture">
+          </div>
+        
+      
+        
+          <div class="form-field" data-field="ticket">
+            <label for="id_ticket">Číslo vážního lístku</label>
+            <input type="text" name="ticket" maxlength="100" id="id_ticket">
+          </div>
+        
+      
+        
+          <div class="form-field wide" data-field="note">
+            <label for="id_note">Poznámka</label>
+            <textarea name="note" cols="40" rows="2" maxlength="4000" id="id_note">
+</textarea>
+          </div>
+        
+      
+        
+          <div class="form-field wide" data-field="reason">
+            <label for="id_reason">Důvod opravy</label>
+            <input type="text" name="reason" maxlength="2000" id="id_reason">
+          </div>
+        
+      
+    </div>
+    <div class="stock-info" id="stock-info" aria-live="polite">Komodita a stav se doplní podle osevu nebo zdrojové hromady.</div>
+    <div class="form-footer">
+      <button type="submit" name="action" value="save">Uložit pohyb</button>
+      <button type="submit" name="action" value="next" class="secondary" data-intake>Uložit a zadat další návoz</button>
+      <button type="submit" name="action" value="draft" class="secondary" data-intake>Uložit rozpracovaný</button>
+      <a class="button secondary" href="../../denik/index.html">Zrušit</a>
+    </div>
+  </form>
+</section>
+<script id="movement-metadata" type="application/json">{"piles": {"1": {"kg": 2600, "commodity": 1}, "2": {"kg": 7000, "commodity": 1}, "3": {"kg": 0, "commodity": null}, "4": {"kg": 0, "commodity": null}, "5": {"kg": 0, "commodity": null}, "6": {"kg": 3750, "commodity": 3}, "7": {"kg": 0, "commodity": null}, "8": {"kg": 0, "commodity": null}, "9": {"kg": 0, "commodity": null}}, "sowings": {"2": 2, "3": 1, "4": 3, "1": 1}, "commodities": {"2": "Je\u010dmen jarn\u00ed", "1": "P\u0161enice ozim\u00e1", "3": "\u0158epka ozim\u00e1"}, "contracts": {"1": {"commodity": 1, "customer": 2, "left": 88000}, "2": {"commodity": 2, "customer": 2, "left": 50000}}}</script>
+
+</main>
+<footer>AGRA Řisuty <span>Interní evidence · množství v tunách</span></footer>
+<script src="../../static/inventory/movement.js" defer></script>
+<script src="../../static/inventory/static-demo.js"></script></body>
+</html>

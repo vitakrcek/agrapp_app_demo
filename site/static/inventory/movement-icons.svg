@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="tractor" viewBox="0 0 24 24">
+    <circle cx="6" cy="17" r="4"/>
+    <circle cx="19" cy="18" r="2.5"/>
+    <path d="M10 17h6.5M3 13V6h8l3 8h5V9m-8-3v8H7M5 6V3h4"/>
+  </symbol>
+  <symbol id="warehouse" viewBox="0 0 24 24">
+    <path d="M3 21V8l9-5 9 5v13H3Zm5 0V11h8v10M8 15h8m-8 3h8"/>
+  </symbol>
+  <symbol id="truck" viewBox="0 0 24 24">
+    <path d="M2 5h12v12H2V5Zm12 5h4l4 4v3h-8M2 17h2m5 0h6m5 0h2"/>
+    <circle cx="6.5" cy="18" r="2.5"/>
+    <circle cx="17.5" cy="18" r="2.5"/>
+  </symbol>
+  <symbol id="factory" viewBox="0 0 24 24">
+    <path d="M3 21V10l6 3V8l6 4V3h4l2 18H3Zm3-4h2m3 0h2m3 0h2"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M4 12h16m-6-6 6 6-6 6"/>
+  </symbol>
+</svg>
