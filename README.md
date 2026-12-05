@@ -1,72 +1,78 @@
-# AGRA — proklikávací demo
+# AGRA — proklikávací ukázka
 
-Veřejná statická ukázka české aplikace AGRA pro evidenci sklizně, skladů
-a kontraktů. Slouží k prohlídce rozhraní a ukázkových postupů bez instalace
-Django nebo databáze.
+Veřejná ukázka rozhraní aplikace AGRA pro evidenci sklizně, skladů a kontraktů.
+Obsahuje hotové stránky HTML, styly, JavaScript a ukázková data.
 
-## Co demo obsahuje
+Můžete si projít přehled zásob, vážní deník, sklady a hromady, půdní bloky,
+kontrakty a detaily pohybů. **Formuláře změny neukládají.**
 
-Adresář `site/` obsahuje hotové HTML, CSS, JavaScript a ukázková data:
-přehled zásob, vážní deník, sklady a hromady, půdní bloky, kontrakty a detaily
-pohybů. Formuláře lze prohlížet, ale **změny se neukládají**.
-Nejde o připojení ke skutečné evidenci, autentizaci ani serverovou autorizaci.
+## Vztah k hlavní aplikaci
 
-Zdrojová aplikace s funkčním backendem již existuje v samostatném soukromém
-[agrapp_app](https://github.com/vitakrcek/agrapp_app). Tento repozitář obsahuje
-jen veřejný statický snímek; úplný zdrojový kód, Git historie ani provozní
-databáze aplikace nejsou součástí publikace. Obsah snímku se s aplikací
-automaticky nesynchronizuje. Text o budoucím backendu uvnitř snímku popisuje
-hranici ukázky, nikoli neexistenci backendu zdrojové aplikace.
+Funkční aplikace s databází je v samostatném soukromém repozitáři
+[agrapp_app](https://github.com/vitakrcek/agrapp_app).
+Zde je pouze statická kopie vybraných obrazovek. Není připojená k provozní
+evidenci a neobsahuje její uživatelské účty ani kompletní zdrojový kód.
 
-## Místní prohlídka
+Změny hlavní aplikace se do ukázky samy nepřenášejí. Texty uvnitř starší
+ukázky o budoucím připojení backendu se vztahují k této ukázce;
+backend hlavní aplikace už existuje.
 
-Stačí statický HTTP server nad adresářem `site/`. Například s Pythonem 3:
+## Prohlížení na vlastním počítači
+
+Nepotřebujete Django ani databázi. Stačí místní server pro statické soubory.
+Máte-li Python 3, otevřete PowerShell ve složce tohoto repozitáře a spusťte:
 
 ```powershell
 python -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
-Otevřete [místní ukázku](http://127.0.0.1:8080).
-Python zde slouží pouze jako souborový server; nic neinstaluje ani negeneruje.
-Žádný build nebo `npm install` není potřeba.
+Otevřete [ukázku](http://127.0.0.1:8080).
+Příkaz pouze zpřístupní soubory ze složky `site`.
+Port `8080` musí být volný. Server ukončíte stisknutím Ctrl+C.
+Sestavení aplikace ani instalace balíčků nejsou potřeba.
 
-## Publikování na GitHub Pages
+## Zveřejnění přes GitHub Pages
 
-V Settings → Pages zvolte GitHub Actions. Po schválení publikace spusťte ručně
-workflow **Publish AGRA static demo** z vybrané revize. Workflow
-[`pages.yml`](.github/workflows/pages.yml) nahraje obsah `site/`;
-push ani změna zdrojové AGRA jej automaticky nespouštějí.
-Odkaz na nasazenou verzi je ve výsledku deploy jobu/environmentu `github-pages`.
+V nastavení repozitáře zvolte **Settings → Pages → GitHub Actions**.
+Ve službě Actions pak ručně spusťte workflow **Publish AGRA static demo**
+z větve, kterou chcete zveřejnit.
 
-Před zveřejněním ověřte, že změna obsahuje jen data určená pro veřejnou ukázku.
-Poslední zde ověřený úspěšný [Pages běh](https://github.com/vitakrcek/agrapp_app_demo/actions/runs/46102772708)
-publikoval revizi `858f74d`; nedokládá nasazení každého pozdějšího commitu.
+Workflow [`pages.yml`](.github/workflows/pages.yml) nahraje obsah složky
+`site`. Výsledná adresa je uvedená u nasazení `github-pages`.
+Samotný push ani změna hlavní aplikace toto zveřejnění nespouštějí.
 
-## Ověření a omezení
+Před zveřejněním zkontrolujte, že všechny vložené údaje mohou být veřejné.
+Při revizi 5. prosince 2026 byl doložen
+[úspěšný běh Pages](https://github.com/vitakrcek/agrapp_app_demo/actions/runs/46102772708)
+pro revizi `858f74d`; aktuální obsah větve může být novější než nasazená ukázka.
 
-Repozitář má izolované Node testy eventového adaptéru; nemá testy backendu aplikace. Při změně snímku zkontrolujte
-místní odkazy a soubory, hlavní průchod stránkami, zobrazení na malé obrazovce
-a blokování odeslání formulářů pomocí
+## Kontroly
+
+Pro testy předávání PR událostí potřebujete Node.js. Ve složce repozitáře
+spusťte:
+
+```powershell
+node --test tests/marek-event-bridge.test.cjs
+```
+
+Tyto testy simulují GitHub API. Ověřují správný cíl a filtrování událostí;
+nepublikují stránky ani neposílají skutečné požadavky na GitHub.
+
+Po úpravě stránek zkontrolujte také odkazy, zobrazení na menší obrazovce
+a to, že odeslání formuláře stále končí upozorněním bez uložení dat.
+Toto chování zajišťuje
 [`static-demo.js`](site/static/inventory/static-demo.js).
-Statický snímek neověřuje integritu skladových výpočtů ani oprávnění backendu.
+Testy adaptéru nenahrazují kontrolu samotné ukázky.
 
-## Napojení na review
+## Posuzování změn a zbývající přejmenování
 
-[`marek-events.yaml`](.github/workflows/marek-events.yaml) obsahuje adaptér
-událostí pro samostatný [PR Reviewer](https://github.com/vitakrcek/pr-reviewer).
-Jeho běh vyžaduje `MAREK_EVENTS_ENABLED=true`, schválený přístup App
-a `MAREK_DISPATCH_TOKEN` pro Actions write v controlleru.
-Profil `agra-demo` má při revizi 5. prosince 2026 v reviewerově registru
-`automatic_review=false`; existence adaptéru není důkaz jeho aktivace.
-Adaptér nepublikuje Pages a nezapíná ukládání dat.
+[`marek-events.yaml`](.github/workflows/marek-events.yaml) umí předávat
+události PR do [pr-reviewer](https://github.com/vitakrcek/pr-reviewer).
+Jeho použití vyžaduje příslušný přístup GitHub App, Secret
+`MAREK_DISPATCH_TOKEN` a přepínač `MAREK_EVENTS_ENABLED=true`.
+K 5. prosinci 2026 má profil `agra-demo` v registru reviewera nastavené
+`automatic_review=false`. Samotná přítomnost adaptéru automatické posuzování
+nezapíná a nesouvisí s publikováním Pages.
 
-### Kanonický cíl po přejmenování
-
-Adaptér používá vitakrcek/pr-reviewer. Starý název repozitáře nelze používat pro API dispatch s redirect=error. Botí identita marek-pr-reviewer[bot] a ID dema 1475141364 se nemění. Oprava nemění zapnutí adaptéru, přístupy ani publikování Pages.
-
-Regresní ověření bez síťových volání: node --test tests/marek-event-bridge.test.cjs. Test reprodukoval starou dispatch URL před opravou a ověřuje nový cíl, zachovanou identitu a odmítnutí forků. Živé směrování se touto zkouškou nespouští.
-
-## Zbývající technické názvosloví
-
-Funkční technické identifikátory se v této změně nemigrují.
-[Konkrétní zbývající místa, vlastníci a podmínky migrace](docs/NAMING_MIGRATION.md).
+Současné technické názvy souborů, přepínačů a botího účtu zatím zůstávají.
+[Seznam zbývajících přejmenování, jejich vlastníků a závislostí](docs/NAMING_MIGRATION.md).
