@@ -44,7 +44,7 @@ publikoval revizi `858f74d`; nedokládá nasazení každého pozdějšího commi
 
 ## Ověření a omezení
 
-Repozitář nemá automatické aplikační testy. Při změně snímku zkontrolujte
+Repozitář má izolované Node testy eventového adaptéru; nemá testy backendu aplikace. Při změně snímku zkontrolujte
 místní odkazy a soubory, hlavní průchod stránkami, zobrazení na malé obrazovce
 a blokování odeslání formulářů pomocí
 [`static-demo.js`](site/static/inventory/static-demo.js).
@@ -59,3 +59,9 @@ a `MAREK_DISPATCH_TOKEN` pro Actions write v controlleru.
 Profil `agra-demo` má při revizi 5. prosince 2026 v Markově registru
 `automatic_review=false`; existence adaptéru není důkaz jeho aktivace.
 Adaptér nepublikuje Pages a nezapíná ukládání dat.
+
+### Kanonický cíl po přejmenování
+
+Adaptér používá vitakrcek/pr-reviewer. Starý název repozitáře nelze používat pro API dispatch s redirect=error. Botí identita marek-pr-reviewer[bot] a ID dema 1475141364 se nemění. Oprava nemění zapnutí adaptéru, přístupy ani publikování Pages.
+
+Regresní ověření bez síťových volání: node --test tests/marek-event-bridge.test.cjs. Test reprodukoval starou dispatch URL před opravou a ověřuje nový cíl, zachovanou identitu a odmítnutí forků. Živé směrování se touto zkouškou nespouští.
