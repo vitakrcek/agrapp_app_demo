@@ -1,0 +1,37 @@
+name: Předání PR událostí Markovi
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited, ready_for_review, review_requested]
+  issue_comment:
+    types: [created, edited]
+  pull_request_review_comment:
+    types: [created, edited]
+  pull_request_review:
+    types: [submitted, edited]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  forward:
+    if: >-
+      github.repository == 'vitakrcek/agrapp_app_demo' &&
+      vars.MAREK_EVENTS_ENABLED == 'true' &&
+      github.event.sender.login != 'marek-pr-reviewer[bot]' &&
+      (github.event_name != 'issue_comment' || github.event.issue.pull_request) &&
+      (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      # Always use the trusted default branch, never a PR merge/head ref.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - name: Předat jen ověřené PR oprávněného autora
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MAREK_DISPATCH_TOKEN: ${{ secrets.MAREK_DISPATCH_TOKEN }}
+        run: node scripts/marek-event-bridge.cjs
