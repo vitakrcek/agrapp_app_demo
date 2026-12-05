@@ -53,10 +53,10 @@ Statický snímek neověřuje integritu skladových výpočtů ani oprávnění 
 ## Napojení na review
 
 [`marek-events.yaml`](.github/workflows/marek-events.yaml) obsahuje adaptér
-událostí pro samostatný [PR Reviewer — Marek](https://github.com/vitakrcek/pr-reviewer).
+událostí pro samostatný [PR Reviewer](https://github.com/vitakrcek/pr-reviewer).
 Jeho běh vyžaduje `MAREK_EVENTS_ENABLED=true`, schválený přístup App
 a `MAREK_DISPATCH_TOKEN` pro Actions write v controlleru.
-Profil `agra-demo` má při revizi 5. prosince 2026 v Markově registru
+Profil `agra-demo` má při revizi 5. prosince 2026 v reviewerově registru
 `automatic_review=false`; existence adaptéru není důkaz jeho aktivace.
 Adaptér nepublikuje Pages a nezapíná ukládání dat.
 
@@ -65,3 +65,8 @@ Adaptér nepublikuje Pages a nezapíná ukládání dat.
 Adaptér používá vitakrcek/pr-reviewer. Starý název repozitáře nelze používat pro API dispatch s redirect=error. Botí identita marek-pr-reviewer[bot] a ID dema 1475141364 se nemění. Oprava nemění zapnutí adaptéru, přístupy ani publikování Pages.
 
 Regresní ověření bez síťových volání: node --test tests/marek-event-bridge.test.cjs. Test reprodukoval starou dispatch URL před opravou a ověřuje nový cíl, zachovanou identitu a odmítnutí forků. Živé směrování se touto zkouškou nespouští.
+
+## Zbývající technické názvosloví
+
+Funkční technické identifikátory se v této změně nemigrují.
+[Konkrétní zbývající místa, vlastníci a podmínky migrace](docs/NAMING_MIGRATION.md).
