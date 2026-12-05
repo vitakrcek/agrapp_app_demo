@@ -2,7 +2,7 @@
 const {readFileSync} = require('node:fs');
 const SOURCE = "vitakrcek/agrapp_app_demo";
 const REPOSITORY_ID = 1475141364;
-const TARGET = "vitakrcek/marek-pr-reviewer";
+const TARGET = "vitakrcek/pr-reviewer";
 const BOT = "marek-pr-reviewer[bot]";
 const ACTIONS = {
   pull_request_target: ['opened', 'reopened', 'synchronize', 'edited', 'ready_for_review', 'review_requested'],
